@@ -1,0 +1,19 @@
+<form class="search" (submit)="submit($event)" novalidate>
+  <label for="symbol">Stock symbol</label>
+  <div class="row">
+    <input
+      id="symbol"
+      name="symbol"
+      type="text"
+      placeholder="e.g. AAPL"
+      autocomplete="off"
+      spellcheck="false"
+      [value]="value()"
+      (input)="onInput($event)"
+      [attr.aria-invalid]="error() ? true : null"
+      aria-describedby="symbol-error"
+    />
+    <button type="submit" [disabled]="busy()">Search</button>
+  </div>
+  <p id="symbol-error" class="field-error" aria-live="polite">{{ error() }}</p>
+</form>

@@ -1,0 +1,27 @@
+<div class="chart-box">
+  <canvas #canvas role="img" [attr.aria-label]="ariaLabel()"></canvas>
+</div>
+
+<details class="table-view">
+  <summary>View as table</summary>
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Day</th>
+        <th scope="col">Low average</th>
+        <th scope="col">High average</th>
+        <th scope="col">Volume</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (d of days(); track d.day) {
+        <tr>
+          <td>{{ formatDay(d.day) }}</td>
+          <td>{{ formatPrice(d.lowAverage) }}</td>
+          <td>{{ formatPrice(d.highAverage) }}</td>
+          <td>{{ formatVolume(d.volume) }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</details>

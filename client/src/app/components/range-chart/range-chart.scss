@@ -1,0 +1,42 @@
+:host {
+  display: block;
+}
+
+.chart-box {
+  position: relative;
+  height: 420px;
+}
+
+.table-view {
+  margin-top: 16px;
+  color: var(--text-secondary);
+
+  summary {
+    cursor: pointer;
+    width: fit-content;
+  }
+
+  table {
+    margin-top: 8px;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+  }
+
+  th,
+  td {
+    padding: 4px 16px 4px 0;
+    text-align: right;
+    border-bottom: 1px solid var(--chart-grid);
+  }
+
+  th:first-child,
+  td:first-child {
+    text-align: left;
+  }
+
+  th {
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+}

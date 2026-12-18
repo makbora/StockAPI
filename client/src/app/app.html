@@ -1,0 +1,23 @@
+<main>
+  <header>
+    <h1>Stock daily ranges</h1>
+    <p class="subtitle">Average low to average high for each trading day over the last month, from 15-minute data.</p>
+  </header>
+
+  <app-symbol-search [busy]="loading()" (search)="search($event)" />
+
+  <section class="results" aria-live="polite">
+    @if (loading()) {
+      <p class="status">Loading…</p>
+    } @else if (error(); as message) {
+      <p class="status error" role="alert">{{ message }}</p>
+    } @else if (result(); as data) {
+      <h2>{{ data.symbol }}</h2>
+      @if (data.days.length) {
+        <app-range-chart [symbol]="data.symbol" [days]="data.days" />
+      } @else {
+        <p class="status">No data for {{ data.symbol }} in the last month.</p>
+      }
+    }
+  </section>
+</main>
