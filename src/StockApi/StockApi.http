@@ -1,0 +1,11 @@
+@StockApi_HostAddress = http://localhost:5016
+
+GET {{StockApi_HostAddress}}/api/stocks/AAPL/daily-summary
+Accept: application/json
+
+###
+
+GET {{StockApi_HostAddress}}/api/stocks/%5EGSPC/daily-summary
+Accept: application/json
+
+###
